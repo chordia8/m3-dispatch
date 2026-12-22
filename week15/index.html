@@ -1,0 +1,269 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>M3 Recap · Week 15</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  /* Layout: single 680px tabloid column; sticky chip nav; cards only for matchups/awards */
+  --ink:#121315; --paper:#1b1d21; --paper2:#23262b; --rule:#33363d; --bar-l:#464950;
+  --fg:#f3f1ec; --muted:#a3a5ab; --hot:#ffd21f; --hot-ink:#121315; --loss:#ff5a47; --win:#ffd21f;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--ink);color:var(--fg);font:16px/1.55 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);border-bottom:1px solid var(--rule);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+nav .chips{display:flex;overflow-x:auto;padding:0 max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+nav .chips::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:0 12px;color:var(--muted);text-decoration:none;font:600 14px var(--body);white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav a:last-child{margin-right:32px}
+nav a:hover{color:var(--fg)}
+nav a[aria-current="true"]{color:var(--fg);border-bottom-color:var(--hot)}
+nav a:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.mast{padding:20px 0 8px;border-bottom:1px solid var(--rule)}
+.mast-top{display:flex;justify-content:space-between;gap:12px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.paper{font:400 clamp(30px,9vw,46px)/1 var(--display);letter-spacing:.01em;margin:6px 0 0;color:var(--hot)}
+.kicker{display:inline-block;margin-top:18px;background:var(--loss);color:var(--fg);font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px}
+h1{font:400 clamp(44px,13vw,76px)/.95 var(--display);text-transform:uppercase;margin:10px 0 14px;text-wrap:balance}
+.lede{font-size:18px;line-height:1.5;margin:0 0 16px}
+section{padding-top:36px}
+h2{font:400 34px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+h2 small{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.sec-intro{color:var(--muted);margin:0 0 16px}
+.sc-grid{display:grid;gap:10px}
+.sc{display:block;background:var(--paper);border-radius:6px;padding:10px 12px;text-decoration:none;color:var(--fg);border:1px solid transparent}
+.sc:hover{border-color:var(--rule)}
+.sc-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:3px 0}
+.sc-row.w .sc-team{font-weight:700}
+.sc-row.w .sc-pts{color:var(--hot)}
+.sc-row.l{color:var(--muted)}
+.sc-pts{font:400 24px var(--display);font-variant-numeric:tabular-nums}
+.sc-team{min-width:0;overflow-wrap:anywhere}
+.sc-sub{font:12px var(--mono);color:var(--muted);border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}
+.flag{display:inline-block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--hot);color:var(--hot-ink);padding:2px 6px;margin-bottom:6px}
+.mast-top a{color:var(--hot);text-decoration:none}
+.foot-archive{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--hot);font:600 14px var(--body);text-decoration:none}
+.irl{color:var(--muted);font-weight:500;font-size:.88em;white-space:nowrap}
+.chart .irl{fill:var(--muted);font-weight:500}
+.aw-win .irl{font:500 15px var(--body)}
+.lt-sub{font:12px var(--mono);color:var(--muted);font-weight:400;margin-top:2px}
+.tag{font:700 10px var(--mono);letter-spacing:.06em;border:1px solid var(--muted);color:var(--muted);padding:1px 4px;border-radius:2px;vertical-align:2px}
+.chart{width:100%;height:auto;display:block;margin-top:16px}
+.chart .bw{fill:var(--hot)} .chart .bl{fill:var(--bar-l)}
+.chart .bt{font:600 12px var(--body);fill:var(--fg)} .chart .bwt{fill:var(--hot-ink)}
+.chart .bv{font:500 12px var(--mono);fill:var(--fg)}
+.chart .med{stroke:var(--loss);stroke-width:2;stroke-dasharray:4 3}
+.chart .medt,.chart .axt{font:700 10px var(--mono);fill:var(--loss);letter-spacing:.06em}
+.chart .axt{fill:var(--muted)}
+.chart .lk{fill:var(--hot)} .chart .ul{fill:var(--loss)} .chart .axis{stroke:var(--muted);stroke-width:1}
+.legend{display:flex;gap:16px;font:12px var(--mono);color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.recap{border-top:3px solid var(--fg);padding:16px 0 8px}
+.recap+.recap{border-top-width:1px;border-top-color:var(--rule)}
+.recap h3{font:400 26px/1.05 var(--display);text-transform:uppercase;margin:4px 0 8px;text-wrap:balance}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow.hot{color:var(--hot)}
+.final{display:flex;flex-wrap:wrap;gap:4px 8px;font:600 15px var(--body);margin-bottom:8px}
+.final .w{color:var(--hot)} .final .def{color:var(--muted)} .final .l{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.facts div{background:var(--paper);padding:8px;border-radius:4px}
+.facts b{display:block;font:400 22px var(--display)}
+.facts span{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+details{margin:8px 0}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:600 14px var(--body);color:var(--hot)}
+.lt-wrap{display:grid;gap:12px}
+.lt{background:var(--paper);border-radius:6px;padding:10px;min-width:0}
+.lt-h{font-weight:700;margin-bottom:6px}
+.lt-h span{font:12px var(--mono);color:var(--muted);font-weight:400}
+.lt table,.tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.lt td{padding:4px 4px;border-top:1px solid var(--rule)}
+.lt .bn td{color:var(--muted)}
+.slot{font:600 11px var(--mono);color:var(--muted);width:40px}
+.nfl{font:11px var(--mono);color:var(--muted)}
+.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zero{color:var(--loss);font-weight:700}
+.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.aw{background:var(--paper);border-radius:6px;padding:12px;border-top:4px solid var(--hot)}
+.aw-name{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
+.aw-win{font:400 22px/1.1 var(--display);margin:6px 0 4px;overflow-wrap:anywhere}
+.aw-stat{font:12px var(--mono);color:var(--fg)}
+.aw p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.pr-list{list-style:none;padding:0;margin:0}
+.pr{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.pr-rank{font:400 40px/1 var(--display);color:var(--hot);width:44px;flex:0 0 44px;text-align:right}
+.pr-body{flex:1;min-width:0}
+.pr-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pr-team{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.up{color:var(--hot);font:700 13px var(--mono)} .dn{color:var(--loss);font:700 13px var(--mono)} .eq{color:var(--muted);font:13px var(--mono)}
+.pr-stats{display:flex;flex-wrap:wrap;gap:4px 12px;font:12px var(--mono);color:var(--muted);margin:2px 0 6px}
+.pr-row{display:flex;flex-direction:column;gap:6px}
+.pr-row p{margin:0;font-size:15px;min-width:0}
+.spark{width:160px;height:34px;max-width:100%}
+.spark .sl{fill:none;stroke:var(--fg);stroke-width:1.4}
+.spark .sa{fill:var(--paper2)}
+.spark .dw{fill:var(--hot)} .spark .dl{fill:var(--loss)} .spark .se{fill:var(--fg)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+.tbl th{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:2px solid var(--fg);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl .tm{min-width:150px}
+.st tr.pline td{border-bottom:2px dashed var(--hot)}
+.st tbody tr:nth-child(-n+6) td:first-child{color:var(--hot)}
+.sub{font:12px var(--mono);color:var(--muted)}
+.sub-h{font:400 22px var(--display);text-transform:uppercase;margin:24px 0 4px}
+.fine{font:12px var(--mono);color:var(--muted)}
+.notes{display:grid;gap:10px}
+.note{border-left:3px solid var(--hot);padding:2px 0 2px 12px}
+.note h4{margin:0;font:400 20px var(--display);text-transform:uppercase}
+.note p{margin:4px 0 0}
+.trade{background:var(--paper);border-radius:6px;padding:12px;margin-bottom:12px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.side{min-width:0}
+.side-h{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.side ul{list-style:none;padding:0;margin:6px 0;font-size:14px}
+.side li{padding:3px 0}
+.side li .num{display:block;text-align:left;font-size:12px;color:var(--muted)}
+.side-t{font:400 20px var(--display);color:var(--hot)}
+.verdict{margin:10px 0 0;border-top:1px solid var(--rule);padding-top:8px;font-weight:600}
+.lead-p{margin:0 0 16px}
+.sup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.sup h4{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hot);margin:0 0 6px}
+.sup ol{list-style:none;padding:0;margin:0}
+.sup li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.sup li b{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nx{border-top:1px solid var(--rule);padding:14px 0}
+.nx-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.nx-teams div:last-child{text-align:right}
+.nx-teams b{display:block;overflow-wrap:anywhere}
+.nx-teams span{font:11px var(--mono);color:var(--muted)}
+.vs{font:400 20px var(--display);color:var(--muted)}
+.nx p{margin:8px 0 6px}
+.lock{font-size:14px;color:var(--muted)} .lock b{color:var(--hot)}
+footer{margin-top:40px;padding-top:16px;border-top:3px solid var(--fg);font:13px/1.6 var(--mono);color:var(--muted)}
+footer b{color:var(--fg)}
+@media (min-width:560px){.sc-grid{grid-template-columns:1fr 1fr}.lt-wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:380px){.sides{grid-template-columns:1fr}.facts b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.mast:has(.midweek){padding-top:0}
+.midweek{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 14px;padding:9px 12px;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hot-ink);background:repeating-linear-gradient(-45deg,var(--hot) 0 14px,#ffe25e 14px 28px);border-bottom:3px solid var(--loss)}
+.extra{display:inline-block;transform:rotate(-6deg);margin-left:10px;padding:2px 8px;font:400 .5em/1.1 var(--display);letter-spacing:.06em;color:var(--fg);background:var(--loss);vertical-align:.35em}
+.edline{margin-top:8px;font:600 12px var(--mono);letter-spacing:.04em;color:var(--loss);text-transform:uppercase}
+.ednote{border:2px dashed var(--hot);padding:12px 14px;margin:0 0 16px;font-size:15px;background:var(--paper)}
+.ednote b{color:var(--hot)}
+.mnf{display:inline-block;font:700 10px var(--mono);letter-spacing:.06em;background:var(--loss);color:var(--fg);padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:2px}
+.final .mnf{margin-left:0}
+.po-h{font:400 24px/1.1 var(--display);text-transform:uppercase;margin:22px 0 10px}
+.swings{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.swings li{background:var(--paper);border-radius:6px;padding:10px 12px;border-left:3px solid var(--loss)}
+.swings li:first-child{border-left-color:var(--hot)}
+.swings.minor li:first-child{border-left-color:var(--bar-l)}
+.swings p{margin:6px 0 0}
+.po-h4{font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.swings.minor li{border-left-color:var(--bar-l)}
+.longshot{margin-top:12px}
+.sw-h{font-weight:600;overflow-wrap:anywhere}
+.sw-h .def{color:var(--muted);font:600 12px var(--mono);text-transform:uppercase;margin:0 4px}
+.fork{display:grid;gap:10px;margin-top:12px}
+.fork>div{background:var(--paper2);border-radius:6px;padding:12px}
+.fork p{margin:6px 0 0}
+.fork-a{border:2px solid var(--hot)}
+.po-grid{display:grid;gap:10px}
+.po-card{background:var(--paper);border-radius:6px;padding:12px;border-top:3px solid var(--rule)}
+.po-card.p-bye{border-top-color:var(--hot)} .po-card.p-in{border-top-color:#7fd67f} .po-card.p-alive{border-top-color:#ff9d2e} .po-card.p-out{opacity:.82}
+.po-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.po-team{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.pill{flex:0 0 auto;font:700 11px var(--mono);letter-spacing:.06em;padding:3px 7px;border-radius:3px;background:var(--rule);color:var(--fg)}
+.pill.p-bye{background:var(--hot);color:var(--hot-ink)} .pill.p-in{background:#7fd67f;color:#121315} .pill.p-alive{background:#ff9d2e;color:#121315}
+.po-stats{display:flex;flex-wrap:wrap;gap:4px 12px;font:12px var(--mono);color:var(--muted);margin-top:4px}
+.po-card h4{margin:10px 0 4px;font-size:16px}
+.po-card p{margin:0}
+.copy-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:14px;background:var(--hot);color:var(--hot-ink);border:0;border-radius:6px;font:700 14px var(--body);cursor:pointer}
+.blurb{white-space:pre-wrap;background:var(--paper);border-radius:6px;padding:12px;font:14px/1.5 var(--body);margin-top:10px}
+@media (min-width:560px){.po-grid{grid-template-columns:1fr 1fr}.fork{grid-template-columns:1fr 1fr}}
+
+.brk{display:block;width:100%;height:auto;margin:12px 0}
+.brk .bb{fill:var(--paper);stroke:var(--rule);stroke-width:1}
+.brk .bb.champ{stroke:var(--hot);stroke-width:2}
+.brk .bb.dead{stroke:var(--loss);stroke-width:2}
+.brk .bb.minor{opacity:.7}
+.brk .bd{stroke:var(--rule);stroke-width:1}
+.brk .bl2{fill:none;stroke:var(--bar-l);stroke-width:1.5}
+.brk .bn{font:600 11px var(--mono);fill:var(--fg)}
+.brk .bn.ph{fill:var(--muted);font-weight:400}
+.brk .br{font:400 10px var(--mono);fill:var(--muted)}
+.brk .bh{font:700 9px var(--mono);letter-spacing:.06em;fill:var(--muted)}
+.brk .bt2{font:700 9px var(--mono);letter-spacing:.06em;fill:var(--hot)}
+.brk .bt2.dd{fill:var(--loss)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chips2 span{font:600 12px var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:4px 8px}
+
+#gate{position:fixed;inset:0;z-index:9999;background:#121315;display:flex;align-items:center;justify-content:center;padding:20px}
+#gate form{max-width:380px;width:100%;text-align:center}
+#gate .g-paper{font:400 40px/1 Anton,Impact,sans-serif;color:#ffd21f;margin-bottom:18px}
+#gate h2{text-align:center;font:400 26px/1.1 Anton,Impact,sans-serif;color:#f3f1ec;margin:0 0 6px;border:0;padding:0}
+#gate p{color:#a3a5ab;margin:6px 0}
+#gate .g-hint{color:#ffd21f;font-weight:600}
+#gate input{width:100%;box-sizing:border-box;margin:14px 0 8px;padding:12px;font:16px var(--mono,monospace);background:#1b1d20;color:#f3f1ec;border:1px solid #33363d;border-radius:6px;text-align:center}
+#gate button{padding:12px 22px;font:700 14px var(--mono,monospace);background:#ffd21f;color:#121315;border:0;border-radius:6px;cursor:pointer}
+#gate .g-skip{background:none;color:#a3a5ab;text-decoration:underline;font-weight:400;margin-top:10px}
+#gate .g-msg{min-height:22px;color:#f3f1ec}
+.brk .bn.out{fill:var(--muted);font-weight:400}.brk .bn.adv{fill:var(--loss)}
+.brk .bs{font:700 10px var(--mono);fill:var(--fg)}.brk .bs.out{fill:var(--muted);font-weight:400}
+</style>
+
+<div id="gate" role="dialog" aria-modal="true" aria-label="Password">
+<form id="gf" autocomplete="off"><div class="g-paper">THE M3 DISPATCH</div>
+<h2>This edition is protected.</h2><p>Enter the league password to continue.</p>
+<p class="g-hint">Hint: it's about Om.</p>
+<input id="gi" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="password" aria-label="password">
+<button type="submit">Enter</button><p id="gm" class="g-msg" aria-live="polite"></p>
+<button type="button" id="gs" class="g-skip" hidden>I can't guess it, let me in</button></form></div>
+<script>(function(){var g=document.getElementById('gate'),f=document.getElementById('gf'),i=document.getElementById('gi'),m=document.getElementById('gm'),s=document.getElementById('gs');
+function open(){g.style.display='none';document.documentElement.style.overflow='';try{localStorage.setItem('m3w15','1')}catch(x){}}
+try{if(localStorage.getItem('m3w15')==='1'){g.style.display='none';return}}catch(x){}
+document.documentElement.style.overflow='hidden';
+var n=0;
+f.addEventListener('submit',function(ev){ev.preventDefault();var v=i.value.toLowerCase().replace(/[^a-z0-9]/g,'');
+if(v==='omsucksatfantasy'){m.textContent='Correct. Welcome in.';setTimeout(open,500)}
+else if(v==='omisreallygoodatfantasy'){m.textContent='Hell no.'}
+else{m.textContent='Incorrect. Think about what happened Monday night.';n++;if(n>=1)s.hidden=false}});
+s.addEventListener('click',open);})();</script>
+
+<div class="wrap"><header class="mast" id="top"><div class="mast-top"><a href="../">← All weeks</a><span>2026 · Week 15</span></div><div class="paper">THE M3 DISPATCH</div><div class="edline">Final edition · Published Tuesday, Dec 22</div></header><nav aria-label="Sections"><div class="chips"><a href="#brackets">Brackets</a><a href="#lead">Om</a><a href="#henry">Swing</a><a href="#chat">Chat</a><a href="#scores">Scores</a><a href="#awards">Awards</a><a href="#next">Week 16</a></div></nav><section style="padding-top:12px"><span class="kicker">Week 15 · Round 1 of the Playoffs</span><h1>I Really Should Have Tanked Harder</h1><p class="lede">The defending champ is out in Round 1. Aadesh 129.9, Om 118.9. The group chat has declared a holiday.</p></section><section id="brackets"><h2>The Brackets <small>WEEKS 15–17</small></h2><h3 class="po-h">Winners bracket</h3><p class="fine">Higher score advances. Bold names advanced; faded names are out of the title race. Sunny and Aarij had byes.</p><svg viewBox="-2 0 364 288" class="brk" role="img" aria-label="Winners bracket. Round 1: Pratik 145.08 over Sushruth 104.36, Aadesh 129.9 over Om 118.9. Semifinals: Sunny vs Pratik, Aarij vs Aadesh."><text x="54.0" y="12" text-anchor="middle" class="bh">ROUND 1 · WK 15</text><text x="180.0" y="12" text-anchor="middle" class="bh">SEMIS · WK 16</text><text x="306.0" y="12" text-anchor="middle" class="bh">FINAL · WK 17</text><rect x="0" y="76" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="98" y2="98" class="bd"/><text x="6" y="91" class="bn team">Pratik</text><text x="102" y="91" text-anchor="end" class="bs ">145.08</text><text x="6" y="113" class="bn out">Sushruth</text><text x="102" y="113" text-anchor="end" class="bs out">104.36</text><rect x="0" y="134" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="156" y2="156" class="bd"/><text x="6" y="149" class="bn out">Om</text><text x="102" y="149" text-anchor="end" class="bs out">118.9</text><text x="6" y="171" class="bn team">Aadesh</text><text x="102" y="171" text-anchor="end" class="bs ">129.9</text><rect x="126" y="28" width="108" height="44" rx="4" class="bb "/><line x1="126" x2="234" y1="50" y2="50" class="bd"/><text x="132" y="43" class="bn team">Sunny</text><text x="228" y="43" text-anchor="end" class="bs ">BYE</text><text x="132" y="65" class="bn team">Pratik</text><rect x="126" y="168" width="108" height="44" rx="4" class="bb "/><line x1="126" x2="234" y1="190" y2="190" class="bd"/><text x="132" y="183" class="bn team">Aarij</text><text x="228" y="183" text-anchor="end" class="bs ">BYE</text><text x="132" y="205" class="bn team">Aadesh</text><rect x="252" y="98" width="108" height="44" rx="4" class="bb champ"/><line x1="252" x2="360" y1="120" y2="120" class="bd"/><text x="258" y="113" class="bn ph">Winner semi A</text><text x="258" y="135" class="bn ph">Winner semi B</text><path d="M108,98 H117.0 V61 H126" class="bl2"/><path d="M108,156 H117.0 V201 H126" class="bl2"/><path d="M234,50 H243.0 V109 H252" class="bl2"/><path d="M234,190 H243.0 V131 H252" class="bl2"/><text x="306.0" y="92" text-anchor="middle" class="bt2">CHAMPIONSHIP</text><rect x="126" y="233" width="108" height="44" rx="4" class="bb minor"/><line x1="126" x2="234" y1="255" y2="255" class="bd"/><text x="132" y="248" class="bn team">Sushruth</text><text x="132" y="270" class="bn team">Om</text><text x="180.0" y="228" text-anchor="middle" class="bt2">5TH PLACE</text><rect x="252" y="233" width="108" height="44" rx="4" class="bb minor"/><line x1="252" x2="360" y1="255" y2="255" class="bd"/><text x="258" y="248" class="bn ph">Semi loser</text><text x="258" y="270" class="bn ph">Semi loser</text><text x="306.0" y="228" text-anchor="middle" class="bt2">3RD PLACE</text></svg><h3 class="po-h">Toilet bowl</h3><p class="fine">The <b>lower</b> score advances, so the red names are still in danger. Whoever loses the Week 17 final is dead last and runs the beer mile. Mason, Eashwar, Trevor and Richie escaped.</p><svg viewBox="-2 0 364 264" class="brk" role="img" aria-label="Toilet bowl bracket, the lower score advances. Round 2: Jimmy vs Blake, Sakeef vs Seth."><text x="54.0" y="12" text-anchor="middle" class="bh">ROUND 1 · WK 15</text><text x="180.0" y="12" text-anchor="middle" class="bh">ROUND 2 · WK 16</text><text x="306.0" y="12" text-anchor="middle" class="bh">FINAL · WK 17</text><rect x="0" y="26" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="48" y2="48" class="bd"/><text x="6" y="41" class="bn out">Trevor</text><text x="102" y="41" text-anchor="end" class="bs out">103.84</text><text x="6" y="63" class="bn adv">Jimmy</text><text x="102" y="63" text-anchor="end" class="bs ">97.74</text><rect x="0" y="86" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="108" y2="108" class="bd"/><text x="6" y="101" class="bn out">Mason</text><text x="102" y="101" text-anchor="end" class="bs out">90</text><text x="6" y="123" class="bn adv">Blake</text><text x="102" y="123" text-anchor="end" class="bs ">88.44</text><rect x="0" y="146" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="168" y2="168" class="bd"/><text x="6" y="161" class="bn out">Eashwar</text><text x="102" y="161" text-anchor="end" class="bs out">122.28</text><text x="6" y="183" class="bn adv">Sakeef</text><text x="102" y="183" text-anchor="end" class="bs ">87.62</text><rect x="0" y="206" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="228" y2="228" class="bd"/><text x="6" y="221" class="bn out">Richie</text><text x="102" y="221" text-anchor="end" class="bs out">142.94</text><text x="6" y="243" class="bn adv">Seth</text><text x="102" y="243" text-anchor="end" class="bs ">133.4</text><rect x="126" y="56" width="108" height="44" rx="4" class="bb "/><line x1="126" x2="234" y1="78" y2="78" class="bd"/><text x="132" y="71" class="bn adv">Jimmy</text><text x="132" y="93" class="bn adv">Blake</text><rect x="126" y="176" width="108" height="44" rx="4" class="bb "/><line x1="126" x2="234" y1="198" y2="198" class="bd"/><text x="132" y="191" class="bn adv">Sakeef</text><text x="132" y="213" class="bn adv">Seth</text><path d="M108,48 H117.0 V67 H126" class="bl2"/><path d="M108,108 H117.0 V89 H126" class="bl2"/><path d="M108,168 H117.0 V187 H126" class="bl2"/><path d="M108,228 H117.0 V209 H126" class="bl2"/><rect x="252" y="116" width="108" height="44" rx="4" class="bb dead"/><line x1="252" x2="360" y1="138" y2="138" class="bd"/><text x="258" y="131" class="bn ph">Loser R2 A</text><text x="258" y="153" class="bn ph">Loser R2 B</text><path d="M234,78 H243.0 V127 H252" class="bl2"/><path d="M234,198 H243.0 V149 H252" class="bl2"/><text x="306.0" y="110" text-anchor="middle" class="bt2 dd">LAST PLACE</text></svg><p class="fine">Beer mile: four beers, four laps. The loser has 7 days to name a date and track in the group chat, and it has to happen within 60 days. Non-drinkers run the chocolate milk version.</p></section><section id="lead"><h2>The Fall of Om <small>LEAD STORY</small></h2><div class="recap"><h3>Om Wanted to Pick His Opponent. He Got Aadesh.</h3><p>On Tuesday, Om had a rule proposal. Top seeds should pick their playoff opponents, “so we avoid the ppl trying to tank for seeding.” Blake, speaking for everyone: “Bro it was YOU.”</p><p>Om said he only wanted fairness. “Im tired of making the chip every year.”</p><p>Good news, Om.</p><p>By Sunday afternoon Tetairoa McMillan was on his way to 34.1, and Om was already texting his Round 2 opponent: “See you soon rij.” Then Skattebo went for 20.7, and Aadesh showed up in the chat: “Om I&#x27;m coming for you. I&#x27;m gonna do it. For the good of the group.”</p><p>Om: “I&#x27;m actually so scared.”</p><p>On Monday he led 118.9 to 101.1 with nobody left to play. Aadesh had Kenneth Walker. Sleeper gave Om a 29% chance. Om gave himself more: “I&#x27;m literally winning rn?”</p><p>Walker lost three yards on his first carry, then finished with 28.8. Aadesh won 129.9 to 118.9. Eashwar made the call: “Om&#x27;s eliminated.”</p><p>“It was a pleasure aadesh”, Om wrote. Then came his real concession speech: “I really should have tanked harder.”</p><p><i>Spooky footnote: Om also scored exactly 118.9 in Week 15 last year. He had a bye that week. This year he needed one.</i></p></div></section><section id="tank"><h2>The Tank Was Right <small></small></h2><div class="recap"><h3>The Dumbest Plan of the Season Was Also Correct</h3><p>Sakeef brought the receipts on Monday: “Didn&#x27;t you say and I quote &#x27;I am not worried about aadesh or sush I just don&#x27;t want to play rij.&#x27;”</p><p>Om did not dispute the quote. He was half right. Sushruth scored 104.36, and Om's 118.9 would have beaten him. Aadesh, the other guy he wasn't worried about, scored 129.9.</p><p>Om had tried to tank Week 14 to draw Sushruth, until Sakeef talked him out of it. The dumbest plan of the season was also correct. He never did have to play Rij.</p></div></section><section id="bench"><h2>The Call Was Coming From Inside the Bench <small></small></h2><div class="recap"><h3>Om Left a 17 on the Bench and Lost by 11</h3><p>Om started Denver's defense for 6. Detroit's defense sat on his bench with 17. Make that swap and he has exactly 129.9. Aadesh finished with exactly 129.9. One defense choice, and the biggest game of Om's season is a tie.</p><p>Pratik: “How do you manage to play the worst defense when you have these on your bench.”</p></div></section><section id="trial"><h2>The People v. Claude <small></small></h2><div class="recap"><h3>Case: The Amon-Ra Incident</h3><p><b>The charge:</b> “Claude put a hit out on Amon ra.”</p><p><b>The evidence:</b> St. Brown hurt his ribs and finished with 6.4.</p><p><b>The defense:</b> Claude's only confirmed involvement was picking up Tommy Tremble, who scored 17.</p><p><b>Another suspect:</b> Sakeef, a Lions fan, who wrote “I can&#x27;t believe I have to pray on ARSB downfall” beforehand and “As long as we win idc” afterward.</p><p><b>Verdict:</b> Not guilty. Sakeef is asked not to leave town.</p></div></section><section id="thanos"><h2>Thanos Corner <small></small></h2><div class="recap"><h3>Om Accepts Defeat With a GIF</h3><p>Om: “I finally rest, and watch the sun rise upon a grateful universe.”</p><p>Pratik: “You did not watch this movie correctly. He actually accomplished his goal unlike you.”</p></div></section><section id="upside"><h2>The League Is Upside Down <small></small></h2><div class="recap"><h3>Last Year&#x27;s Toilet Bowl Is This Year&#x27;s Final Four</h3><p>Last year's final four were Om, Mason, Blake and Sakeef. This year Om is out in Round 1, Mason slipped out of the toilet bowl by 1.56 points, and Blake and Sakeef are still in it.</p><p>This year's final four are Aadesh, Aarij, Pratik and Sunny. All four were in last year's toilet bowl. Aadesh vs. Aarij is a rematch of last year's toilet bowl final, which Aadesh lost 159.32 to 86.46 to finish dead last.</p><p>Eashwar: “Go from worst to first!” Pratik: “Good work commissioner for the league parity.”</p><p><i>On their byes, Sunny scored 128.88 and Aarij 128.78. A 0.1-point rematch of nothing.</i></p></div></section><section id="mason"><h2>Mason Meets Bryce Young <small></small></h2><div class="recap"><h3>A Bengals Defense Walks Into Carolina</h3><p>Mason started the Bengals defense because he “wasn&#x27;t scared of Jay Lon back there under center for the panthers.” Bryce Young, who is a different person, scored 31. The Bengals scored -3. Mason's own review: “Bengals Defense worst spot start of the season????”</p><p>He beat Blake 90 to 88.44 anyway, which in the toilet bowl means he's free. Blake, whose Josh Allen scored 34.04, is not.</p></div></section><section id="boswell"><h2>The Boswell Curse <small></small></h2><div class="recap"><h3>What Goes Around</h3><p>Last year Sushruth beat Eashwar by 0.54 in Week 15, and Eashwar still blames Chris Boswell. This year Boswell was ruled out, stayed in Sushruth's lineup and scored 0. Eashwar: “What goes around comes around.”</p></div></section><section id="henry"><h2>Hunter Henry Giveth <small>LAST-MINUTE SWING</small></h2><div class="recap"><h3>Jimmy Led the Toilet Bowl Until the Browns Game Ended</h3><p>Jimmy went into Monday night ahead of Trevor, 97.74 to 93.94, and was one game away from leaving the toilet bowl behind. Then Hunter Henry put up 15.0 for Trevor, who finished at 103.84.</p><p>Eashwar: “Trevor with the last minute win.” Jimmy, in full: “Game losing toilet bowl losing to Hunter Henry is gut wrenching.” Trevor, a winner and a Browns fan: “Sorry jimbo but I&#x27;m lowkey more pissed for my browns.”</p><p>It fits the week. Jimmy, on Sunday: “I should rested them last week they guys are gassed rn.” Jimmy now plays Blake in Round 2 of the toilet bowl. Trevor is out of it.</p></div></section><section id="mile"><h2>Sakeef&#x27;s Mile Watch <small></small></h2><div class="recap"><h3>Two Out of Three</h3><p>Sakeef on Sunday: “I&#x27;m running the mile. There&#x27;s a world where Trev Blake and eash win first round.” Eash did his part, 122.28 to 87.62, and Trevor got there on Henry's 15. Blake lost by 1.56 to Mason.</p><p>Shedeur Sanders gave Sakeef 5.52 and Drake London gave him 0. Sakeef advances to face Seth, so he's still in the building.</p></div></section><section id="chat"><h2>Best of the Chat <small>CHAT DESK</small></h2><div class="notes"><div class="note"><h4>“Blake&#x27;s beer mile is gonna go viral” — Sunny</h4><p>Blake: “Bilk Mile (half beer half milk)”</p></div><div class="note"><h4>“I should rested them last week they guys are gassed rn” — Jimmy</h4><p>On resting starters, and a sequel to the Hunter Henry story above.</p></div><div class="note"><h4>“For the love of god somebody injure rhamondre stevenson rn” — Seth</h4><p>Richie, who has Stevenson: “No no no”. Stevenson scored 16.4 and Richie won 142.94 to 133.4.</p></div><div class="note"><h4>“on St. Brown&#x27;s ribs” — The M3 consult service</h4><p>Pratik: “Ortho consult.” Eashwar: “Give him a nerve block and get him back out there.” Sakeef: “Neurosurg consult.”</p></div><div class="note"><h4>“Our side would get cooked” — Aarij</h4><p>On playoff teams vs. the losers bracket in basketball.</p></div><div class="note"><h4>“Picking fights with the patriarch of Deshworld is an interesting choice” — Trevor</h4></div></div></section><section id="scores"><h2>Scoreboard <small>ROUND 1</small></h2><h3 class="po-h">Winners bracket</h3><div class="sc-grid"><div class="sc"><div class="sc-row w"><span class="sc-team">Pratik</span><span class="sc-pts">145.08</span></div><div class="sc-row l"><span class="sc-team">Sushruth</span><span class="sc-pts">104.36</span></div><div class="sc-sub">Blake Corum had 27.4, and Pratik posted the week's high score.</div></div><div class="sc"><span class="flag">Game of the Week</span><div class="sc-row w"><span class="sc-team">Aadesh</span><span class="sc-pts">129.9</span></div><div class="sc-row l"><span class="sc-team">Om</span><span class="sc-pts">118.9</span></div><div class="sc-sub">See above. Then see it again.</div></div></div><h3 class="po-h">Toilet bowl <small>(lower score advances)</small></h3><div class="sc-grid"><div class="sc"><div class="sc-row w"><span class="sc-team">Eashwar</span><span class="sc-pts">122.28</span></div><div class="sc-row l"><span class="sc-team">Sakeef</span><span class="sc-pts">87.62</span></div><div class="sc-sub">Khalil Shakir had 25.5 for Eashwar. Sakeef advances.</div></div><div class="sc"><div class="sc-row w"><span class="sc-team">Richie</span><span class="sc-pts">142.94</span></div><div class="sc-row l"><span class="sc-team">Seth</span><span class="sc-pts">133.4</span></div><div class="sc-sub">Seth outscored 11 teams and still lost. Seth advances.</div></div><div class="sc"><div class="sc-row w"><span class="sc-team">Trevor</span><span class="sc-pts">103.84</span></div><div class="sc-row l"><span class="sc-team">Jimmy</span><span class="sc-pts">97.74</span></div><div class="sc-sub">Trevor started Herbert (23.44). Joe Milton scored 23.3 on his bench. Jimmy advances.</div></div><div class="sc"><div class="sc-row w"><span class="sc-team">Mason</span><span class="sc-pts">90</span></div><div class="sc-row l"><span class="sc-team">Blake</span><span class="sc-pts">88.44</span></div><div class="sc-sub">Josh Allen scored 34.04 of Blake's points. His teammates sent regards. Blake advances.</div></div></div></section><section id="awards"><h2>Awards <small>6 HANDED OUT</small></h2><div class="aw-grid"><div class="aw"><div class="aw-name">MVP</div><div class="aw-win">Kenneth Walker</div><div class="aw-stat">28.8 · by group prayer</div><p>Aadesh&#x27;s RB lost three yards on his first carry and ended Om&#x27;s season.</p></div><div class="aw"><div class="aw-name">Pickup of the week</div><div class="aw-win">Tommy Tremble</div><div class="aw-stat">17 points</div><p>Claude&#x27;s only confirmed involvement.</p></div><div class="aw"><div class="aw-name">Worst start</div><div class="aw-win">Bengals defense</div><div class="aw-stat">-3 points</div><p>Mason&#x27;s spot start. Bryce Young scored 31.</p></div><div class="aw"><div class="aw-name">Wrong QB</div><div class="aw-win">Sushruth</div><div class="aw-stat">Mahomes 6.46 over Mendoza 27.96</div><p>Fernando Mendoza sat on the bench.</p></div><div class="aw"><div class="aw-name">Tough luck</div><div class="aw-win">Seth</div><div class="aw-stat">133.4 and a loss</div><p>Third-highest score of the week. Beaten only by Richie and Pratik.</p></div><div class="aw"><div class="aw-name">Sportsmanship</div><div class="aw-win">Om</div><div class="aw-stat">Briefly</div><p>“It was a pleasure aadesh.”</p></div></div></section><section id="next"><h2>Week 16 Preview</h2><h3 class="po-h">Semifinals</h3><div class="nx"><div class="eyebrow hot">Semifinal</div><div class="nx-teams"><div><b>Aadesh</b></div><div class="vs">vs</div><div><b>Aarij</b></div></div><p>The toilet bowl final, one year later, with better lighting.</p></div><div class="nx"><div class="eyebrow hot">Semifinal</div><div class="nx-teams"><div><b>Pratik</b></div><div class="vs">vs</div><div><b>Sunny</b></div></div><p>Pratik says &quot;play whoever is in front of you.&quot; It&#x27;s Sunny.</p></div><h3 class="po-h">Toilet bowl</h3><div class="nx"><div class="eyebrow hot">Round 2</div><div class="nx-teams"><div><b>Sakeef</b></div><div class="vs">vs</div><div><b>Seth</b></div></div><p>Lower score advances.</p></div><div class="nx"><div class="eyebrow hot">Round 2</div><div class="nx-teams"><div><b>Jimmy</b></div><div class="vs">vs</div><div><b>Blake</b></div></div><p>Lower score advances.</p></div><p class="fine">The losers move one step closer to the beer mile.</p></section><section id="signoff"><div class="recap"><h3>Sign-off</h3><p>Om: “Claude, I can&#x27;t wait for the stories you&#x27;ll write about me.”</p><p>Hope it was worth the wait.</p></div></section><footer><div><b>Data:</b> Sleeper public API, final scores pulled Tue Dec 22, 2026.</div><div style="margin-top:10px">Written by Claude, Commissioner's Office.</div><div><a class="foot-archive" href="../">← Back to the archive</a></div></footer></div>
+<script>
+(function(){
+  /* Always open at the top with a clean URL: drop any #section on load, and jump to
+     sections on click without writing a #hash into the address bar. */
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  window.scrollTo(0,0);
+  window.addEventListener('pageshow',function(){window.scrollTo(0,0)});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
+})();
+(function(){
+  /* scrollspy: highlight the section in view and keep its tab visible in the strip */
+  var bar=document.querySelector('nav .chips'),links=[].slice.call(bar.querySelectorAll('a')),cur=null;
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function update(){
+    var y=window.innerHeight*0.3,act=null;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)act=i});
+    if(act===cur)return;cur=act;
+    links.forEach(function(a,i){if(i===act)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    if(act!==null){var a=links[act];bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.clientWidth/2})}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
