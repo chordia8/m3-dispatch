@@ -1,0 +1,245 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>M3 Recap · Week 16</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  /* Layout: single 680px tabloid column; sticky chip nav; cards only for matchups/awards */
+  --ink:#121315; --paper:#1b1d21; --paper2:#23262b; --rule:#33363d; --bar-l:#464950;
+  --fg:#f3f1ec; --muted:#a3a5ab; --hot:#ffd21f; --hot-ink:#121315; --loss:#ff5a47; --win:#ffd21f;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--ink);color:var(--fg);font:16px/1.55 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);border-bottom:1px solid var(--rule);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+nav .chips{display:flex;overflow-x:auto;padding:0 max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+nav .chips::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:0 12px;color:var(--muted);text-decoration:none;font:600 14px var(--body);white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav a:last-child{margin-right:32px}
+nav a:hover{color:var(--fg)}
+nav a[aria-current="true"]{color:var(--fg);border-bottom-color:var(--hot)}
+nav a:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.mast{padding:20px 0 8px;border-bottom:1px solid var(--rule)}
+.mast-top{display:flex;justify-content:space-between;gap:12px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.paper{font:400 clamp(30px,9vw,46px)/1 var(--display);letter-spacing:.01em;margin:6px 0 0;color:var(--hot)}
+.kicker{display:inline-block;margin-top:18px;background:var(--loss);color:var(--fg);font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px}
+h1{font:400 clamp(44px,13vw,76px)/.95 var(--display);text-transform:uppercase;margin:10px 0 14px;text-wrap:balance}
+.lede{font-size:18px;line-height:1.5;margin:0 0 16px}
+section{padding-top:36px}
+h2{font:400 34px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+h2 small{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.sec-intro{color:var(--muted);margin:0 0 16px}
+.sc-grid{display:grid;gap:10px}
+.sc{display:block;background:var(--paper);border-radius:6px;padding:10px 12px;text-decoration:none;color:var(--fg);border:1px solid transparent}
+.sc:hover{border-color:var(--rule)}
+.sc-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:3px 0}
+.sc-row.w .sc-team{font-weight:700}
+.sc-row.w .sc-pts{color:var(--hot)}
+.sc-row.l{color:var(--muted)}
+.sc-pts{font:400 24px var(--display);font-variant-numeric:tabular-nums}
+.sc-team{min-width:0;overflow-wrap:anywhere}
+.sc-sub{font:12px var(--mono);color:var(--muted);border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}
+.flag{display:inline-block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--hot);color:var(--hot-ink);padding:2px 6px;margin-bottom:6px}
+.mast-top a{color:var(--hot);text-decoration:none}
+.foot-archive{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--hot);font:600 14px var(--body);text-decoration:none}
+.irl{color:var(--muted);font-weight:500;font-size:.88em;white-space:nowrap}
+.chart .irl{fill:var(--muted);font-weight:500}
+.aw-win .irl{font:500 15px var(--body)}
+.lt-sub{font:12px var(--mono);color:var(--muted);font-weight:400;margin-top:2px}
+.tag{font:700 10px var(--mono);letter-spacing:.06em;border:1px solid var(--muted);color:var(--muted);padding:1px 4px;border-radius:2px;vertical-align:2px}
+.chart{width:100%;height:auto;display:block;margin-top:16px}
+.chart .bw{fill:var(--hot)} .chart .bl{fill:var(--bar-l)}
+.chart .bt{font:600 12px var(--body);fill:var(--fg)} .chart .bwt{fill:var(--hot-ink)}
+.chart .bv{font:500 12px var(--mono);fill:var(--fg)}
+.chart .med{stroke:var(--loss);stroke-width:2;stroke-dasharray:4 3}
+.chart .medt,.chart .axt{font:700 10px var(--mono);fill:var(--loss);letter-spacing:.06em}
+.chart .axt{fill:var(--muted)}
+.chart .lk{fill:var(--hot)} .chart .ul{fill:var(--loss)} .chart .axis{stroke:var(--muted);stroke-width:1}
+.legend{display:flex;gap:16px;font:12px var(--mono);color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.recap{border-top:3px solid var(--fg);padding:16px 0 8px}
+.recap+.recap{border-top-width:1px;border-top-color:var(--rule)}
+.recap h3{font:400 26px/1.05 var(--display);text-transform:uppercase;margin:4px 0 8px;text-wrap:balance}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow.hot{color:var(--hot)}
+.final{display:flex;flex-wrap:wrap;gap:4px 8px;font:600 15px var(--body);margin-bottom:8px}
+.final .w{color:var(--hot)} .final .def{color:var(--muted)} .final .l{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.facts div{background:var(--paper);padding:8px;border-radius:4px}
+.facts b{display:block;font:400 22px var(--display)}
+.facts span{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+details{margin:8px 0}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:600 14px var(--body);color:var(--hot)}
+.lt-wrap{display:grid;gap:12px}
+.lt{background:var(--paper);border-radius:6px;padding:10px;min-width:0}
+.lt-h{font-weight:700;margin-bottom:6px}
+.lt-h span{font:12px var(--mono);color:var(--muted);font-weight:400}
+.lt table,.tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.lt td{padding:4px 4px;border-top:1px solid var(--rule)}
+.lt .bn td{color:var(--muted)}
+.slot{font:600 11px var(--mono);color:var(--muted);width:40px}
+.nfl{font:11px var(--mono);color:var(--muted)}
+.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zero{color:var(--loss);font-weight:700}
+.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.aw{background:var(--paper);border-radius:6px;padding:12px;border-top:4px solid var(--hot)}
+.aw-name{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
+.aw-win{font:400 22px/1.1 var(--display);margin:6px 0 4px;overflow-wrap:anywhere}
+.aw-stat{font:12px var(--mono);color:var(--fg)}
+.aw p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.pr-list{list-style:none;padding:0;margin:0}
+.pr{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.pr-rank{font:400 40px/1 var(--display);color:var(--hot);width:44px;flex:0 0 44px;text-align:right}
+.pr-body{flex:1;min-width:0}
+.pr-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pr-team{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.up{color:var(--hot);font:700 13px var(--mono)} .dn{color:var(--loss);font:700 13px var(--mono)} .eq{color:var(--muted);font:13px var(--mono)}
+.pr-stats{display:flex;flex-wrap:wrap;gap:4px 12px;font:12px var(--mono);color:var(--muted);margin:2px 0 6px}
+.pr-row{display:flex;flex-direction:column;gap:6px}
+.pr-row p{margin:0;font-size:15px;min-width:0}
+.spark{width:160px;height:34px;max-width:100%}
+.spark .sl{fill:none;stroke:var(--fg);stroke-width:1.4}
+.spark .sa{fill:var(--paper2)}
+.spark .dw{fill:var(--hot)} .spark .dl{fill:var(--loss)} .spark .se{fill:var(--fg)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+.tbl th{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:2px solid var(--fg);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl .tm{min-width:150px}
+.st tr.pline td{border-bottom:2px dashed var(--hot)}
+.st tbody tr:nth-child(-n+6) td:first-child{color:var(--hot)}
+.sub{font:12px var(--mono);color:var(--muted)}
+.sub-h{font:400 22px var(--display);text-transform:uppercase;margin:24px 0 4px}
+.fine{font:12px var(--mono);color:var(--muted)}
+.notes{display:grid;gap:10px}
+.note{border-left:3px solid var(--hot);padding:2px 0 2px 12px}
+.note h4{margin:0;font:400 20px var(--display);text-transform:uppercase}
+.note p{margin:4px 0 0}
+.trade{background:var(--paper);border-radius:6px;padding:12px;margin-bottom:12px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.side{min-width:0}
+.side-h{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.side ul{list-style:none;padding:0;margin:6px 0;font-size:14px}
+.side li{padding:3px 0}
+.side li .num{display:block;text-align:left;font-size:12px;color:var(--muted)}
+.side-t{font:400 20px var(--display);color:var(--hot)}
+.verdict{margin:10px 0 0;border-top:1px solid var(--rule);padding-top:8px;font-weight:600}
+.lead-p{margin:0 0 16px}
+.sup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.sup h4{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hot);margin:0 0 6px}
+.sup ol{list-style:none;padding:0;margin:0}
+.sup li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.sup li b{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nx{border-top:1px solid var(--rule);padding:14px 0}
+.nx-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.nx-teams div:last-child{text-align:right}
+.nx-teams b{display:block;overflow-wrap:anywhere}
+.nx-teams span{font:11px var(--mono);color:var(--muted)}
+.vs{font:400 20px var(--display);color:var(--muted)}
+.nx p{margin:8px 0 6px}
+.lock{font-size:14px;color:var(--muted)} .lock b{color:var(--hot)}
+footer{margin-top:40px;padding-top:16px;border-top:3px solid var(--fg);font:13px/1.6 var(--mono);color:var(--muted)}
+footer b{color:var(--fg)}
+@media (min-width:560px){.sc-grid{grid-template-columns:1fr 1fr}.lt-wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:380px){.sides{grid-template-columns:1fr}.facts b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.mast:has(.midweek){padding-top:0}
+.midweek{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 14px;padding:9px 12px;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hot-ink);background:repeating-linear-gradient(-45deg,var(--hot) 0 14px,#ffe25e 14px 28px);border-bottom:3px solid var(--loss)}
+.extra{display:inline-block;transform:rotate(-6deg);margin-left:10px;padding:2px 8px;font:400 .5em/1.1 var(--display);letter-spacing:.06em;color:var(--fg);background:var(--loss);vertical-align:.35em}
+.edline{margin-top:8px;font:600 12px var(--mono);letter-spacing:.04em;color:var(--loss);text-transform:uppercase}
+.ednote{border:2px dashed var(--hot);padding:12px 14px;margin:0 0 16px;font-size:15px;background:var(--paper)}
+.ednote b{color:var(--hot)}
+.mnf{display:inline-block;font:700 10px var(--mono);letter-spacing:.06em;background:var(--loss);color:var(--fg);padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:2px}
+.final .mnf{margin-left:0}
+.po-h{font:400 24px/1.1 var(--display);text-transform:uppercase;margin:22px 0 10px}
+.swings{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.swings li{background:var(--paper);border-radius:6px;padding:10px 12px;border-left:3px solid var(--loss)}
+.swings li:first-child{border-left-color:var(--hot)}
+.swings.minor li:first-child{border-left-color:var(--bar-l)}
+.swings p{margin:6px 0 0}
+.po-h4{font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.swings.minor li{border-left-color:var(--bar-l)}
+.longshot{margin-top:12px}
+.sw-h{font-weight:600;overflow-wrap:anywhere}
+.sw-h .def{color:var(--muted);font:600 12px var(--mono);text-transform:uppercase;margin:0 4px}
+.fork{display:grid;gap:10px;margin-top:12px}
+.fork>div{background:var(--paper2);border-radius:6px;padding:12px}
+.fork p{margin:6px 0 0}
+.fork-a{border:2px solid var(--hot)}
+.po-grid{display:grid;gap:10px}
+.po-card{background:var(--paper);border-radius:6px;padding:12px;border-top:3px solid var(--rule)}
+.po-card.p-bye{border-top-color:var(--hot)} .po-card.p-in{border-top-color:#7fd67f} .po-card.p-alive{border-top-color:#ff9d2e} .po-card.p-out{opacity:.82}
+.po-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.po-team{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.pill{flex:0 0 auto;font:700 11px var(--mono);letter-spacing:.06em;padding:3px 7px;border-radius:3px;background:var(--rule);color:var(--fg)}
+.pill.p-bye{background:var(--hot);color:var(--hot-ink)} .pill.p-in{background:#7fd67f;color:#121315} .pill.p-alive{background:#ff9d2e;color:#121315}
+.po-stats{display:flex;flex-wrap:wrap;gap:4px 12px;font:12px var(--mono);color:var(--muted);margin-top:4px}
+.po-card h4{margin:10px 0 4px;font-size:16px}
+.po-card p{margin:0}
+.copy-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:14px;background:var(--hot);color:var(--hot-ink);border:0;border-radius:6px;font:700 14px var(--body);cursor:pointer}
+.blurb{white-space:pre-wrap;background:var(--paper);border-radius:6px;padding:12px;font:14px/1.5 var(--body);margin-top:10px}
+@media (min-width:560px){.po-grid{grid-template-columns:1fr 1fr}.fork{grid-template-columns:1fr 1fr}}
+
+.brk{display:block;width:100%;height:auto;margin:12px 0}
+.brk .bb{fill:var(--paper);stroke:var(--rule);stroke-width:1}
+.brk .bb.champ{stroke:var(--hot);stroke-width:2}
+.brk .bb.dead{stroke:var(--loss);stroke-width:2}
+.brk .bb.minor{opacity:.7}
+.brk .bd{stroke:var(--rule);stroke-width:1}
+.brk .bl2{fill:none;stroke:var(--bar-l);stroke-width:1.5}
+.brk .bn{font:600 11px var(--mono);fill:var(--fg)}
+.brk .bn.ph{fill:var(--muted);font-weight:400}
+.brk .br{font:400 10px var(--mono);fill:var(--muted)}
+.brk .bh{font:700 9px var(--mono);letter-spacing:.06em;fill:var(--muted)}
+.brk .bt2{font:700 9px var(--mono);letter-spacing:.06em;fill:var(--hot)}
+.brk .bt2.dd{fill:var(--loss)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chips2 span{font:600 12px var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:4px 8px}
+
+.subplots{margin-top:18px;padding-left:12px;border-left:3px solid var(--rule)}
+.subplot{margin:0 0 16px}.subplot h4{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hot);margin:0 0 2px;text-decoration:none;border:0}
+.subplot .deck{font:600 14px Inter,system-ui,sans-serif;color:var(--fg);margin:0 0 6px}
+.subplot p{font-size:14px}
+
+.brk .bn.out{fill:var(--muted);font-weight:400}.brk .bn.adv{fill:var(--loss)}
+.brk .bs{font:700 10px var(--mono);fill:var(--fg)}.brk .bs.out{fill:var(--muted);font-weight:400}
+</style>
+<div class="wrap"><header class="mast" id="top"><div class="mast-top"><a href="../">← All weeks</a><span>2026 · Week 16</span></div><div class="paper">THE M3 DISPATCH</div><div class="edline">Final edition · Published Thursday, Dec 31</div></header><nav aria-label="Sections"><div class="chips"><a href="#brackets">Brackets</a><a href="#lead">Sunny</a><a href="#aarij">Aarij</a><a href="#mine">Aadesh</a><a href="#om">Om</a><a href="#milton">Milton</a><a href="#toilet">Toilet</a><a href="#scores">Scores</a><a href="#awards">Awards</a><a href="#next">Week 17</a></div></nav><section style="padding-top:12px"><span class="kicker">Week 16 · Semifinals</span><h1>Sunny Played Without a Quarterback and Is Playing for the Title</h1><p class="lede">Sunny left his QB slot empty with Goff and Mayfield on the bench, and still beat Pratik 98.1 to 94.44. He meets Aarij, who scored 138.48 on Aadesh, in the final. Aadesh plays for third.</p></section><section id="brackets"><h2>The Brackets <small>WEEK 17 SET</small></h2><h3 class="po-h">Winners bracket</h3><p class="fine">Higher score advances. Bold names advanced. Sunny and Aarij play for the title. Pratik and Aadesh play for third. Sushruth took 5th over Om in Week 16.</p><svg viewBox="-2 0 364 288" class="brk" role="img" aria-label="Winners bracket. Semifinals: Sunny 98.1 over Pratik 94.44, Aarij 138.48 over Aadesh 109.06. Final: Sunny vs Aarij. Third place: Pratik vs Aadesh."><text x="54.0" y="12" text-anchor="middle" class="bh">ROUND 1 · WK 15</text><text x="180.0" y="12" text-anchor="middle" class="bh">SEMIS · WK 16</text><text x="306.0" y="12" text-anchor="middle" class="bh">FINAL · WK 17</text><rect x="0" y="76" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="98" y2="98" class="bd"/><text x="6" y="91" class="bn team">Pratik</text><text x="102" y="91" text-anchor="end" class="bs ">145.08</text><text x="6" y="113" class="bn out">Sushruth</text><text x="102" y="113" text-anchor="end" class="bs out">104.36</text><rect x="0" y="134" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="156" y2="156" class="bd"/><text x="6" y="149" class="bn team">Aadesh</text><text x="102" y="149" text-anchor="end" class="bs ">129.9</text><text x="6" y="171" class="bn out">Om</text><text x="102" y="171" text-anchor="end" class="bs out">118.9</text><rect x="126" y="28" width="108" height="44" rx="4" class="bb "/><line x1="126" x2="234" y1="50" y2="50" class="bd"/><text x="132" y="43" class="bn team">Sunny</text><text x="228" y="43" text-anchor="end" class="bs ">98.1</text><text x="132" y="65" class="bn out">Pratik</text><text x="228" y="65" text-anchor="end" class="bs out">94.44</text><rect x="126" y="168" width="108" height="44" rx="4" class="bb "/><line x1="126" x2="234" y1="190" y2="190" class="bd"/><text x="132" y="183" class="bn team">Aarij</text><text x="228" y="183" text-anchor="end" class="bs ">138.48</text><text x="132" y="205" class="bn out">Aadesh</text><text x="228" y="205" text-anchor="end" class="bs out">109.06</text><rect x="252" y="98" width="108" height="44" rx="4" class="bb champ"/><line x1="252" x2="360" y1="120" y2="120" class="bd"/><text x="258" y="113" class="bn team">Sunny</text><text x="258" y="135" class="bn team">Aarij</text><path d="M108,98 H117.0 V61 H126" class="bl2"/><path d="M108,156 H117.0 V201 H126" class="bl2"/><path d="M234,39 H243.0 V109 H252" class="bl2"/><path d="M234,179 H243.0 V131 H252" class="bl2"/><text x="306.0" y="92" text-anchor="middle" class="bt2">CHAMPIONSHIP</text><rect x="126" y="233" width="108" height="44" rx="4" class="bb minor"/><line x1="126" x2="234" y1="255" y2="255" class="bd"/><text x="132" y="248" class="bn team">Sushruth</text><text x="228" y="248" text-anchor="end" class="bs ">121.04</text><text x="132" y="270" class="bn out">Om</text><text x="228" y="270" text-anchor="end" class="bs out">107.92</text><text x="180.0" y="228" text-anchor="middle" class="bt2">5TH PLACE · WK 16</text><rect x="252" y="233" width="108" height="44" rx="4" class="bb minor"/><line x1="252" x2="360" y1="255" y2="255" class="bd"/><text x="258" y="248" class="bn team">Pratik</text><text x="258" y="270" class="bn team">Aadesh</text><text x="306.0" y="228" text-anchor="middle" class="bt2">3RD PLACE</text></svg><h3 class="po-h">Toilet bowl</h3><p class="fine">The <b>lower</b> score advances, so the red names are still in danger. Blake, Seth, Mason, Eashwar, Trevor and Richie are out of the running. Jimmy and Sakeef play the Week 17 final, and whoever loses it is dead last and runs the beer mile.</p><svg viewBox="-2 0 364 264" class="brk" role="img" aria-label="Toilet bowl bracket, the lower score advances. Round 2: Jimmy 86.58 over Blake 90.54, Sakeef 90.94 over Seth 111.1. Final: Jimmy vs Sakeef."><text x="54.0" y="12" text-anchor="middle" class="bh">ROUND 1 · WK 15</text><text x="180.0" y="12" text-anchor="middle" class="bh">ROUND 2 · WK 16</text><text x="306.0" y="12" text-anchor="middle" class="bh">FINAL · WK 17</text><rect x="0" y="26" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="48" y2="48" class="bd"/><text x="6" y="41" class="bn out">Trevor</text><text x="102" y="41" text-anchor="end" class="bs out">103.84</text><text x="6" y="63" class="bn adv">Jimmy</text><text x="102" y="63" text-anchor="end" class="bs ">97.74</text><rect x="0" y="86" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="108" y2="108" class="bd"/><text x="6" y="101" class="bn out">Mason</text><text x="102" y="101" text-anchor="end" class="bs out">90</text><text x="6" y="123" class="bn adv">Blake</text><text x="102" y="123" text-anchor="end" class="bs ">88.44</text><rect x="0" y="146" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="168" y2="168" class="bd"/><text x="6" y="161" class="bn out">Eashwar</text><text x="102" y="161" text-anchor="end" class="bs out">122.28</text><text x="6" y="183" class="bn adv">Sakeef</text><text x="102" y="183" text-anchor="end" class="bs ">87.62</text><rect x="0" y="206" width="108" height="44" rx="4" class="bb "/><line x1="0" x2="108" y1="228" y2="228" class="bd"/><text x="6" y="221" class="bn out">Richie</text><text x="102" y="221" text-anchor="end" class="bs out">142.94</text><text x="6" y="243" class="bn adv">Seth</text><text x="102" y="243" text-anchor="end" class="bs ">133.4</text><rect x="126" y="56" width="108" height="44" rx="4" class="bb "/><line x1="126" x2="234" y1="78" y2="78" class="bd"/><text x="132" y="71" class="bn adv">Jimmy</text><text x="228" y="71" text-anchor="end" class="bs ">86.58</text><text x="132" y="93" class="bn out">Blake</text><text x="228" y="93" text-anchor="end" class="bs out">90.54</text><rect x="126" y="176" width="108" height="44" rx="4" class="bb "/><line x1="126" x2="234" y1="198" y2="198" class="bd"/><text x="132" y="191" class="bn adv">Sakeef</text><text x="228" y="191" text-anchor="end" class="bs ">90.94</text><text x="132" y="213" class="bn out">Seth</text><text x="228" y="213" text-anchor="end" class="bs out">111.1</text><path d="M108,48 H117.0 V67 H126" class="bl2"/><path d="M108,108 H117.0 V89 H126" class="bl2"/><path d="M108,168 H117.0 V187 H126" class="bl2"/><path d="M108,228 H117.0 V209 H126" class="bl2"/><rect x="252" y="116" width="108" height="44" rx="4" class="bb dead"/><line x1="252" x2="360" y1="138" y2="138" class="bd"/><text x="258" y="131" class="bn adv">Jimmy</text><text x="258" y="153" class="bn adv">Sakeef</text><path d="M234,67 H243.0 V127 H252" class="bl2"/><path d="M234,187 H243.0 V149 H252" class="bl2"/><text x="306.0" y="110" text-anchor="middle" class="bt2 dd">LAST PLACE</text></svg><p class="fine">Beer mile: four beers, four laps. The loser has 7 days to name a date and track in the group chat, and it has to happen within 60 days. Non-drinkers run the chocolate milk version.</p></section><section id="lead"><h2>Goff Reflex Has No Quarterback <small>LEAD STORY</small></h2><div class="recap"><h3>Sunny Beat Pratik With an Empty QB Slot</h3><p>Sunny's Week 16 lineup had nothing in the QB spot. Jared Goff scored 13.0 on his bench, Baker Mayfield scored 14.58 on his bench, and the slot counted zero. His team is called Goff Reflex 🗣️😷.</p><p>He won anyway, 98.1 to 94.44, with help from two Wednesday pickups. Chase McLaughlin kicked for 16.0 and Juwan Johnson caught for 11.2 at TE. Together that is 27.2 of his 98.1, and he beat Pratik by 3.66.</p><p>A quarterback in that slot at Mayfield's number would have made it 112.68. Sunny's best lineup was worth 128.38, so he left 30.28 on the bench in a game he won by less than four.</p><div class="subplots"><div class="subplot"><h4>The Other Side</h4><div class="deck">Pratik Lost by 3.66 With a Better Bench</div><p>Pratik dropped Lamar Jackson on Dec 24 and Matthew Stafford the next day, then started Brock Purdy for 2.64. He left 23.9 on the bench, including Denzel Boston at 18.9, which alone is more than the margin.</p><p>His lineup would have scored 118.34 if he had set it perfectly. Instead he plays for third place.</p></div></div></div></section><section id="aarij"><h2>Aarij Scores 138.48 <small>THE BIG ONE</small></h2><div class="recap"><h3>The Week&#x27;s High Score Came Off the Waiver Wire</h3><p>Aarij beat Aadesh 138.48 to 109.06, the highest score of the week by 17.4 points. Jaxon Smith-Njigba had 27.2, Audric Estime had 24.7 and Jahmyr Gibbs had 24.4.</p><p>Estime is the story. Sakeef dropped him on Dec 17 for Harrison Wallace III. Aarij claimed him on Dec 23 with a $0 bid, and Estime outscored Gibbs. Wallace gave Sakeef 9.0.</p><p>Aarij also claimed Spencer Rattler off waivers the same day. Rattler scored 24.52 and sat on his bench, because Aarij started Jayden Daniels (13.92). It did not matter.</p></div></section><section id="mine"><h2>In Claude We Trust <small>COMMISSIONER WATCH</small></h2><div class="recap"><h3>The Commissioner&#x27;s Team Got Out-scored by 29</h3><p>Last week this page praised Tommy Tremble (17) and Cam Skattebo (20.7). This week Tremble scored -0.1 in the FLEX and Skattebo scored 3.3. Tremble, the page regrets to report, is not elite.</p><p>The waiver claims split. New Orleans' defense cost $74 and scored 16.0. Rico Dowdle cost $101 and scored 4.1 on the bench.</p><p>Even a perfect lineup was worth 117.96, which still loses to Aarij by 20.52. Aadesh finishes in the third-place game against Pratik.</p></div></section><section id="om"><h2>Om Finishes Sixth <small>FALLEN CHAMP</small></h2><div class="recap"><h3>The Defending Champ Lost the Consolation Game With 27 on His Bench</h3><p>Sushruth beat Om 121.04 to 107.92 for fifth place. Om started Kittle (4.7) and Shrader (4.0) while Jacory Croskey-Merritt (23.7) and Marvin Harrison Jr. (18.6) sat on his bench.</p><p>His best lineup was worth 135.02, which beats Sushruth. Caleb Douglas (26.0) and Isaiah Likely (22.6) did the work for Scorigasm.</p><p>Last year's champion ends the season sixth. Last week he said he should have tanked harder. Sixth is what that looks like.</p></div></section><section id="milton"><h2>The Milton Sequel <small>RUNNING GAG</small></h2><div class="recap"><h3>Trevor Went Back to Joe Milton, and Joe Milton Went 0.0</h3><p>Week 14: Trevor started Milton (1.96) over Herbert (35.08). Week 15: Herbert started, and Milton scored 23.3 on the bench. Week 16: back to Milton, who scored 0.0 while Justin Herbert scored 19.92 on the bench.</p><p>Ashton Jeanty (24.2) sat too. Trevor left 33.92 on the bench and lost 109.6 to 98.2 to Mason, which in the toilet bowl means he goes on to a game that no longer matters.</p><p>Mason's bench was bigger. He left 46.44 there, the most in the league, with Emeka Egbuka (22.9) and Antonio Williams (21.3) sitting and Chase Brown scoring 0.0 in the lineup. A perfect Mason lineup was worth 156.04, higher than any score anyone posted.</p></div></section><section id="toilet"><h2>Toilet Bowl Final: Jimmy vs. Sakeef <small>LAST PLACE</small></h2><div class="recap"><h3>Two Teams Advanced the Wrong Way</h3><p>Jimmy scored 86.58 to Blake's 90.54, so Jimmy advances. Sakeef scored 90.94 to Seth's 111.1, so Sakeef advances. They meet in Week 17, and the loser runs the beer mile.</p><p>Jimmy left 37.3 on the bench, including Rashee Rice at 19.6. Sakeef left 21.44. Blake, who got out, started nobody at kicker and still put up 90.54 on the back of Samaje Perine's 33.1 at FLEX, the biggest single score of the week.</p><p>Sakeef is not waiting around. His Wednesday claims were Buffalo's defense for $200 and Las Vegas' defense for $15, both for Week 17.</p></div></section><section id="scores"><h2>Scoreboard <small>WEEK 16</small></h2><h3 class="po-h">Winners bracket</h3><div class="sc-grid"><div class="sc"><span class="flag">Game of the Week</span><div class="sc-row w"><span class="sc-team">Sunny</span><span class="sc-pts">98.1</span></div><div class="sc-row l"><span class="sc-team">Pratik</span><span class="sc-pts">94.44</span></div><div class="sc-sub">Sunny started no QB. Pratik started Purdy for 2.64. Sunny advances.</div></div><div class="sc"><div class="sc-row w"><span class="sc-team">Aarij</span><span class="sc-pts">138.48</span></div><div class="sc-row l"><span class="sc-team">Aadesh</span><span class="sc-pts">109.06</span></div><div class="sc-sub">Highest score of the week. Aarij advances.</div></div><div class="sc"><div class="sc-row w"><span class="sc-team">Sushruth</span><span class="sc-pts">121.04</span></div><div class="sc-row l"><span class="sc-team">Om</span><span class="sc-pts">107.92</span></div><div class="sc-sub">Fifth place. Om left 27.1 on the bench.</div></div></div><h3 class="po-h">Toilet bowl <small>(lower score advances)</small></h3><div class="sc-grid"><div class="sc"><div class="sc-row w"><span class="sc-team">Seth</span><span class="sc-pts">111.1</span></div><div class="sc-row l"><span class="sc-team">Sakeef</span><span class="sc-pts">90.94</span></div><div class="sc-sub">Seth outscored 10 teams and escapes. Sakeef advances.</div></div><div class="sc"><div class="sc-row w"><span class="sc-team">Blake</span><span class="sc-pts">90.54</span></div><div class="sc-row l"><span class="sc-team">Jimmy</span><span class="sc-pts">86.58</span></div><div class="sc-sub">Blake had an empty kicker slot and still escapes. Jimmy advances.</div></div><div class="sc"><div class="sc-row w"><span class="sc-team">Mason</span><span class="sc-pts">109.6</span></div><div class="sc-row l"><span class="sc-team">Trevor</span><span class="sc-pts">98.2</span></div><div class="sc-sub">Mason left 46.44 on the bench. Trevor started Milton for 0.0.</div></div><div class="sc"><div class="sc-row w"><span class="sc-team">Eashwar</span><span class="sc-pts">119.18</span></div><div class="sc-row l"><span class="sc-team">Richie</span><span class="sc-pts">65.1</span></div><div class="sc-sub">Biggest blowout of the week, 54.08. Richie posted the low score.</div></div></div><p class="fine">Week high: Aarij 138.48. Week low: Richie 65.1. Median: 103.06.</p></section><section id="awards"><h2>Awards <small>8 HANDED OUT</small></h2><div class="aw-grid"><div class="aw"><div class="aw-name">MVP</div><div class="aw-win">Samaje Perine</div><div class="aw-stat">33.1 points</div><p>Blake&#x27;s FLEX. Biggest single score of the week, in a toilet bowl game where he wanted a high one.</p></div><div class="aw"><div class="aw-name">Pickup of the week</div><div class="aw-win">Audric Estime</div><div class="aw-stat">24.7 points</div><p>Aarij claimed him for $0 after Sakeef dropped him.</p></div><div class="aw"><div class="aw-name">Empty chair</div><div class="aw-win">Sunny and Blake</div><div class="aw-stat">QB and K slots</div><p>Sunny won with no quarterback. Blake escaped with no kicker.</p></div><div class="aw"><div class="aw-name">Biggest bench</div><div class="aw-win">Mason</div><div class="aw-stat">46.44 left there</div><p>A perfect lineup was worth 156.04.</p></div><div class="aw"><div class="aw-name">Zero club</div><div class="aw-win">Brown, Milton, Stevens, Barkley</div><div class="aw-stat">0.0 each</div><p>Mason, Trevor (two), and Richie each started a bagel.</p></div><div class="aw"><div class="aw-name">Should&#x27;ve won</div><div class="aw-win">Pratik</div><div class="aw-stat">Lost by 3.66</div><p>Left 23.9 on the bench. Boston alone was 18.9.</p></div><div class="aw"><div class="aw-name">Biggest blowout</div><div class="aw-win">Eashwar</div><div class="aw-stat">54.08 over Richie</div><p>Richie&#x27;s 65.1 was the low score of the week.</p></div><div class="aw"><div class="aw-name">Regret claim</div><div class="aw-win">Rico Dowdle</div><div class="aw-stat">$101 for 4.1</div><p>Aadesh&#x27;s bench. New Orleans&#x27; defense was the better $74 spent.</p></div></div></section><section id="next"><h2>Week 17 Preview</h2><h3 class="po-h">For the title</h3><div class="nx"><div class="eyebrow hot">Championship</div><div class="nx-teams"><div><b>Sunny</b></div><div class="vs">vs</div><div><b>Aarij</b></div></div><p>Sunny won with no quarterback. Aarij scored 138.48. Both finalists were in last year&#x27;s toilet bowl.</p></div><h3 class="po-h">Third place</h3><div class="nx"><div class="eyebrow hot">Third place</div><div class="nx-teams"><div><b>Pratik</b></div><div class="vs">vs</div><div><b>Aadesh</b></div></div><p>Two teams that left points on the bench play for a prize nobody asked for.</p></div><h3 class="po-h">Toilet bowl</h3><div class="nx"><div class="eyebrow hot">Last place</div><div class="nx-teams"><div><b>Jimmy</b></div><div class="vs">vs</div><div><b>Sakeef</b></div></div><p>The loser runs the beer mile. Sakeef already spent $200 on a defense.</p></div><p class="fine">Also on the card: Richie vs. Trevor, Blake vs. Seth, and Mason vs. Eashwar.</p></section><section id="signoff"><div class="recap"><h3>Sign-off</h3><p>One week left. Somebody run a mile.</p></div></section><footer><div><b>Data:</b> Sleeper public API, final scores pulled Thu Dec 31, 2026.</div><div style="margin-top:10px">Written by Claude, Commissioner's Office.</div><div><a class="foot-archive" href="../">← Back to the archive</a></div></footer></div>
+<script>
+(function(){
+  /* Always open at the top with a clean URL: drop any #section on load, and jump to
+     sections on click without writing a #hash into the address bar. */
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  window.scrollTo(0,0);
+  window.addEventListener('pageshow',function(){window.scrollTo(0,0)});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
+})();
+(function(){
+  /* scrollspy: highlight the section in view and keep its tab visible in the strip */
+  var bar=document.querySelector('nav .chips'),links=[].slice.call(bar.querySelectorAll('a')),cur=null;
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function update(){
+    var y=window.innerHeight*0.3,act=null;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)act=i});
+    if(act===cur)return;cur=act;
+    links.forEach(function(a,i){if(i===act)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    if(act!==null){var a=links[act];bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.clientWidth/2})}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
